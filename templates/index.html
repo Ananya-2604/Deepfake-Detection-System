@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepScan — AI Deepfake Detector</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style/css/style.css') }}">
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-grid">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+    </div>
+    <p>Initializing AI Model...</p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+
+<!-- NAV -->
+<nav class="nav">
+  <h1 class="logo">DEEP<span>SCAN</span></h1>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <h1>
+      DETECT<br>
+      <span class="pink">FAKES</span><br>
+      <span class="cyan">IN REAL TIME</span>
+    </h1>
+
+    <div class="live-controls">
+      <button id="startBtn">START SCAN</button>
+      <button id="stopBtn" class="hidden">STOP</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <video id="liveVideo" autoplay muted playsinline></video>
+    <canvas id="liveCanvas" hidden></canvas>
+
+    <div class="radar">
+      <div class="circle c1"></div>
+      <div class="circle c2"></div>
+      <div class="circle c3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- UPLOAD -->
+<section id="upload-section">
+  <h2>Upload & Analyze</h2>
+
+  <div class="mode-tabs">
+    <div class="mode active" data-type="image">📷 Image</div>
+    <div class="mode" data-type="video">🎥 Video</div>
+    <div class="mode" data-type="audio">🎤 Audio</div>
+  </div>
+
+  <!-- FILE INPUTS -->
+  <input type="file" id="imageInput" accept="image/*" hidden>
+  <input type="file" id="videoInput" accept="video/*" hidden>
+  <input type="file" id="audioInput" accept="audio/*" hidden>
+
+  <!-- AUDIO CONTROLS -->
+  <div id="audioControls" class="hidden">
+    <button id="recordBtn">🎤 Start Recording</button>
+    <button id="stopRecordBtn" class="hidden">⏹ Stop Recording</button>
+    <canvas id="audioVisualizer" class="hidden"></canvas>
+  </div>
+
+  <!-- ANALYZING -->
+  <div id="analyzingState" class="hidden">
+    <div class="analyzing-box">
+      <h2 class="logo-loader">DEEP<span>SCAN</span></h2>
+      <div class="spinner"></div>
+      <p>Analyzing... Please wait</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="resultsSection" class="hidden">
+  <h2>Result</h2>
+
+  <div class="result-box">
+    <h3 id="verdictTitle">---</h3>
+
+    <!-- CONFIDENCE -->
+    <div class="confidence-bar">
+      <div id="confidenceFill"></div>
+    </div>
+    <p id="confidenceVal">0%</p>
+
+    <!-- METRICS -->
+    <div class="metrics">
+      <p>👤 Faces Detected: <span id="facesVal">0</span></p>
+      <p>🧠 Manipulation Score: <span id="manipulationVal">0</span></p>
+      <p>⏱ Processing Time: <span id="timeVal">0s</span></p>
+    </div>
+
+    <!-- STEPS -->
+    <div class="analysis-steps">
+      <p>🔍 Analysis Steps:</p>
+      <ul id="stepsList"></ul>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- MAIN JS -->
+<script src="{{ url_for('static', filename='style/js/app.js') }}"></script>
+
+<!-- LOADER SCRIPT ONLY -->
+<script>
+window.onload = () => {
+  setTimeout(() => {
+    document.getElementById("loader").style.display = "none";
+    document.getElementById("app").classList.remove("hidden");
+  }, 1200);
+};
+</script>
+
+</body>
+</html>
